@@ -36,9 +36,9 @@ export function questionPage(status = 200, message = '', headOnly = false) {
 <body>
   <main>
     <h1 id="question">谁是你最喜欢的宝宝</h1>
-    <form action="/enter" method="post">
-      <input name="answer" type="password" aria-labelledby="question" ${message ? 'aria-describedby="feedback" aria-invalid="true" autofocus' : ''}
-        maxlength="32" autocomplete="off" required placeholder="输入答案">
+    <form action="/enter" method="post" accept-charset="UTF-8">
+      <input name="answer" type="text" inputmode="text" aria-labelledby="question" ${message ? 'aria-describedby="feedback" aria-invalid="true" autofocus' : ''}
+        maxlength="32" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="输入答案">
       ${message ? '<p id="feedback" role="alert">' + message + '</p>' : ''}
       <button type="submit">进入圣诞夜</button>
     </form>
