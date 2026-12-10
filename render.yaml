@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: aurora-tree-share
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: node --check server.mjs && node --check worker.mjs
+    startCommand: node server.mjs
+    healthCheckPath: /
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: QUIZ_ANSWER
+        sync: false
+      - key: QUIZ_ASSET_KEY
+        sync: false
+      - key: QUIZ_SESSION_KEY
+        generateValue: true
